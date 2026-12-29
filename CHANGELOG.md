@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-29
+
+Maintenance release, no changes to how MediaTidy works.
+
 ### Changed
 - The GitHub account is now `johannesduman`. The Homebrew command is `brew install --cask johannesduman/tap/mediatidy`.
+- The app keeps its identifier `io.github.ben-reverselab.mediatidy` and its signing certificate, so updating from 1.0.0 keeps Full Disk Access and other permissions.
+- The launcher built from source (`app/build-app.sh`) now uses the identifier `io.github.johannesduman.mediatidy.source`; after rebuilding it, macOS may ask for drive access again.
 
 ## [1.0.0] - 2026-10-26
 
@@ -38,5 +44,6 @@ First public release.
 
 Run from source only, not published as a release – all its features are part of 1.0.0.
 
-[Unreleased]: https://github.com/johannesduman/media-tidy-mac/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/johannesduman/media-tidy-mac/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/johannesduman/media-tidy-mac/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/johannesduman/media-tidy-mac/releases/tag/v1.0.0
