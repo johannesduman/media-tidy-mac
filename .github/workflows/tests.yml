@@ -24,8 +24,15 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install exiftool
-        run: brew install exiftool
+      # Same pinned ExifTool as the app. Homebrew has no Intel packages any more and would compile for ages.
+      - name: Install ExifTool
+        run: |
+          eval "$(grep -E '^EXIFTOOL_(VERSION|SHA256|URL)=' packaging/build.sh)"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/exiftool.tar.gz" "$EXIFTOOL_URL"
+          echo "$EXIFTOOL_SHA256  $RUNNER_TEMP/exiftool.tar.gz" | shasum -a 256 -c -
+          mkdir "$RUNNER_TEMP/exiftool"
+          tar -xzf "$RUNNER_TEMP/exiftool.tar.gz" -C "$RUNNER_TEMP/exiftool" --strip-components 1
+          echo "$RUNNER_TEMP/exiftool" >> "$GITHUB_PATH"
       - name: Compile all modules
         run: python -m compileall -q mediatidy tests
       - name: Unit tests
