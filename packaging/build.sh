@@ -14,7 +14,8 @@ cd "$(dirname "$0")/.."
 PYTHON=${PYTHON:-python3}
 EXIFTOOL_VERSION=13.55
 EXIFTOOL_SHA256=5f4c81d34ad406538c2871ad72dbfceb5d9b412b2f16cbbeb4d712d270846667
-EXIFTOOL_URL="https://sourceforge.net/projects/exiftool/files/Image-ExifTool-$EXIFTOOL_VERSION.tar.gz/download"
+# BackPAN keeps every version; SourceForge and exiftool.org remove old ones
+EXIFTOOL_URL="https://backpan.perl.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-$EXIFTOOL_VERSION.tar.gz"
 PINNED_CERT=$(sed -n 's/^SHA-1: *//p' packaging/signing-certificate.txt 2>/dev/null || true)
 
 VERSION=$("$PYTHON" -c 'import mediatidy; print(mediatidy.__version__)')
